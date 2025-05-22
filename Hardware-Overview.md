@@ -59,6 +59,7 @@ When looking at the "front" of the board (into the USB-C connector) the BOOT but
 </details>
 
 ## Transmitter Module
+The sole purpose of the transmitter module is to send RF blasts to synchronize the clocks of the receiver modules as often as possible.
 
 The transmitter module is comparably very simple, it is based on a [Xiao ESP32-S3](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) module, along with a [TXM-433-KH3](https://www.digikey.com/en/products/detail/te-connectivity-linx/TXM-433-KH3/4772474). It also breaks out leftover I/O pins to a button, and an LED for testing and debugging purposes.
 
