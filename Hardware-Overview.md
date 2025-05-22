@@ -1,0 +1,32 @@
+# Hardware Overview
+
+The Z-Speed system is split up into four modules. A transmitter module, receiver module, a sensor module, and a feedback module. The receiver, sensor, and feedback modules are combined currently, but the logic is split up in a way such that it will be easy to separate them as more input and output devices are adopted.
+
+## Receiver/Sensor/Feedback Module
+![MZST_Rev_3_2025-May-22_03-52-small](https://github.com/user-attachments/assets/fee1726a-d3dd-4e82-91ef-163fdc6d02c6) </div>
+
+Each receiver module is built around an [ESP32-S3](https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-MINI-1U-N8/17728863) and a [TXM-433-KH3](https://www.digikey.com/en/products/detail/te-connectivity-linx/TXM-433-KH3/4772474). The built-in feedback module is a 5V RGB LED strip driven by MOSFETs, as well as an 8-ohm speaker driven by an LM386 audio amplifier. The audio has an enable feature to cut down on unwanted noise during startup and shutdown. The "sensor module" is a capacitive touch sensor driven by a built in touch pin of the ESP32-S3. The electrode is the metal shell of the module.
+
+### Schematics
+<details>
+  <summary>Receiver Module</summary>
+  
+![Screenshot 2025-05-22 110520](https://github.com/user-attachments/assets/62c506da-3a4a-4870-92f0-61ae4cb2640f)
+
+</details>
+
+<details>
+  <summary>Feedback Module</summary>
+
+![Screenshot 2025-05-22 114459](https://github.com/user-attachments/assets/6368d08e-8484-4ef1-b519-2e72d259f1ed)
+
+</details>
+
+### Pin definitions
+
+* RED_PIN 2
+* GREEN_PIN 3
+* BLUE_PIN 4
+* CAPSENSE_PIN 7
+* AUDIO_PIN 1
+* AUDIO_EN_PIN 5
