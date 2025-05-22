@@ -3,7 +3,7 @@ The Z-Speed system is split up into four modules. A transmitter module, receiver
 ## Receiver/Sensor/Feedback Module
 ![MZST_Rev_3_2025-May-22_03-52-small](https://github.com/user-attachments/assets/fee1726a-d3dd-4e82-91ef-163fdc6d02c6) </div>
 
-Each receiver module is built around an [ESP32-S3](https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-MINI-1U-N8/17728863) and a [TXM-433-KH3](https://www.digikey.com/en/products/detail/te-connectivity-linx/TXM-433-KH3/4772474). The built-in feedback module is a 5V RGB LED strip driven by MOSFETs, as well as an 8-ohm speaker driven by an LM386 audio amplifier. The audio has an enable feature to cut down on unwanted noise during startup and shutdown. The "sensor module" is a capacitive touch sensor driven by a built in touch pin of the ESP32-S3. The electrode is the metal shell of the module.
+Each receiver module is built around an [ESP32-S3](https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-MINI-1U-N8/17728863) and a [RXM-433-KH3](https://www.digikey.com/en/products/detail/te-connectivity-linx/RXM-433-KH3/5019822). The built-in feedback module is a 5V RGB LED strip driven by MOSFETs, as well as an 8-ohm speaker driven by an LM386 audio amplifier. The audio has an enable feature to cut down on unwanted noise during startup and shutdown. The "sensor module" is a capacitive touch sensor driven by a built in touch pin of the ESP32-S3. The electrode is the metal shell of the module.
 
 Part of the way that Z Speed achieves such exceptional accuracy and precision is a low-drift TCXO, the [SIT1566](https://www.digikey.com/en/products/detail/sitime/SIT1566AC-JV-XXE-32-768D/12440209). This is hooked up to the 32K RTC pins of the ESP32 (IO15 and IO16). The clocks of all receiver modules are also synchronized as often as possible by the RF system.
 
@@ -27,13 +27,25 @@ When looking at the "front" of the board (into the USB-C connector) the BOOT but
 </details>
 
 ### Pin definitions
-
+<details>
+  <summary>Feedback</summary>
+  
 * RED_PIN 2
 * GREEN_PIN 3
 * BLUE_PIN 4
-* CAPSENSE_PIN 7
 * AUDIO_PIN 1
 * AUDIO_EN_PIN 5
+
+</details>
+<details>
+  <summary>Sensor</summary>
+
+* CAPSENSE_PIN 7
+
+</details>
+<details>
+  <summary>RF Receiver</summary>
+
 * RF_VT 45
 * RF_D0 42
 * RF_D1 41
@@ -43,3 +55,42 @@ When looking at the "front" of the board (into the USB-C connector) the BOOT but
 * RF_D5 37
 * RF_D6 36
 * RF_D7 35
+
+</details>
+
+## Transmitter Module
+
+The transmitter module is comparably very simple, it is based on a [Xiao ESP32-S3](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) module, along with a [TXM-433-KH3](https://www.digikey.com/en/products/detail/te-connectivity-linx/TXM-433-KH3/4772474). It also breaks out leftover I/O pins to a button, and an LED for testing and debugging purposes.
+
+The ESP32-S3 uses a w.FL connector and the RF connector is a standard 50 ohm SMA.
+
+### Schematics
+<details>
+  <summary>Transmitter Module</summary>
+  
+![image](https://github.com/user-attachments/assets/ae698929-1bfc-40d7-9bb1-12daf85eff19)
+
+</details>
+
+### Pin definitions
+<details>
+  <summary>I/O</summary>
+  
+* USER_LED 10
+* PUSHBUTTON 11
+
+</details>
+<details>
+  <summary>RF</summary>
+
+* RF_D0 9
+* RF_D1 8
+* RF_D2 6
+* RF_D3 5
+* RF_D4 4
+* RF_D5 3
+* RF_D6 2
+* RF_D7 1
+* RF_TE 7
+
+</details>
