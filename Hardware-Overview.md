@@ -1,11 +1,15 @@
-# Hardware Overview
-
 The Z-Speed system is split up into four modules. A transmitter module, receiver module, a sensor module, and a feedback module. The receiver, sensor, and feedback modules are combined currently, but the logic is split up in a way such that it will be easy to separate them as more input and output devices are adopted.
 
 ## Receiver/Sensor/Feedback Module
 ![MZST_Rev_3_2025-May-22_03-52-small](https://github.com/user-attachments/assets/fee1726a-d3dd-4e82-91ef-163fdc6d02c6) </div>
 
 Each receiver module is built around an [ESP32-S3](https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-MINI-1U-N8/17728863) and a [TXM-433-KH3](https://www.digikey.com/en/products/detail/te-connectivity-linx/TXM-433-KH3/4772474). The built-in feedback module is a 5V RGB LED strip driven by MOSFETs, as well as an 8-ohm speaker driven by an LM386 audio amplifier. The audio has an enable feature to cut down on unwanted noise during startup and shutdown. The "sensor module" is a capacitive touch sensor driven by a built in touch pin of the ESP32-S3. The electrode is the metal shell of the module.
+
+Part of the way that Z Speed achieves such exceptional accuracy and precision is a low-drift TCXO, the [SIT1566](https://www.digikey.com/en/products/detail/sitime/SIT1566AC-JV-XXE-32-768D/12440209). This is hooked up to the 32K RTC pins of the ESP32 (IO15 and IO16). The clocks of all receiver modules are also synchronized as often as possible by the RF system.
+
+The ESP32 connects with a w.FL/MHF3/IPEX3 Connector, and the 433MHZ RF module uses a standard 50 ohm SMA connection.
+
+When looking at the "front" of the board (into the USB-C connector) the BOOT button is on the right, and the RESET button is on the left.
 
 ### Schematics
 <details>
@@ -30,3 +34,12 @@ Each receiver module is built around an [ESP32-S3](https://www.digikey.com/en/pr
 * CAPSENSE_PIN 7
 * AUDIO_PIN 1
 * AUDIO_EN_PIN 5
+* RF_VT 45
+* RF_D0 42
+* RF_D1 41
+* RF_D2 40
+* RF_D3 39
+* RF_D4 38
+* RF_D5 37
+* RF_D6 36
+* RF_D7 35
