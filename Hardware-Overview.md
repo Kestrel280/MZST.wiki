@@ -63,7 +63,7 @@ The sole purpose of the transmitter module is to send RF blasts to synchronize t
 
 The transmitter module is comparably very simple, it is based on a [Xiao ESP32-S3](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) module, along with a [TXM-433-KH3](https://www.digikey.com/en/products/detail/te-connectivity-linx/TXM-433-KH3/4772474). It also breaks out leftover I/O pins to a button, and an LED for testing and debugging purposes.
 
-The ESP32-S3 uses a w.FL connector and the RF connector is a standard 50 ohm SMA.
+The ESP32-S3 uses a u.FL connector and the RF connector is a standard 50 ohm SMA.
 
 ### Schematics
 <details>
