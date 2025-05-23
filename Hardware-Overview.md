@@ -77,21 +77,21 @@ The ESP32-S3 uses a u.FL connector and the RF connector is a standard 50 ohm SMA
 <details>
   <summary>I/O</summary>
   
-* USER_LED 10
-* PUSHBUTTON 11
+* USER_LED D9
+* PUSHBUTTON D10
 
 </details>
 <details>
   <summary>RF</summary>
 
-* RF_D0 9
-* RF_D1 8
-* RF_D2 6
-* RF_D3 5
-* RF_D4 4
-* RF_D5 3
-* RF_D6 2
-* RF_D7 1
-* RF_TE 7
+* RF_D0 D8
+* RF_D1 D7
+* RF_D2 D5
+* RF_D3 D4
+* RF_D4 D3
+* RF_D5 D2
+* RF_D6 D1
+* RF_D7 D0
+* RF_TE D6
 
 </details>
