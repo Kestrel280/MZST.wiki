@@ -95,3 +95,16 @@ The ESP32-S3 uses a u.FL connector and the RF connector is a standard 50 ohm SMA
 * RF_TE D6
 
 </details>
+
+## References and Datasheets
+
+[ESP32-S3-MINI-1U datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf)
+
+[SIT1566AC (low-drift TCXO) datasheet](https://www.digikey.com/en/products/detail/sitime/SIT1566AC-JV-XXE-32-768D/12440209)
+
+[RXM-433-KH3 datasheet](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=RXM-433-KH3&DocType=Data+Sheet&DocLang=English&DocFormat=pdf&PartCntxt=RXM-433-KH3)
+
+[TXM-433-KH3 datasheet](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=TXM-433-KH3&DocType=Data+Sheet&DocLang=English&DocFormat=pdf&PartCntxt=TXM-433-KH3)
+
+[RF Encoder/Decoder Chip (RF packet construction, on/off timer etc) datasheet](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=showdoc&DocId=Data+Sheet%7FLICAL-EDC-DS001%7FB%7Fpdf%7FEnglish%7FENG_DS_LICAL-EDC-DS001_B.pdf%7FLICAL-EDC-DS001)
+
