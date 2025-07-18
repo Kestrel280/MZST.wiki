@@ -7,7 +7,7 @@ Each receiver module is built around an [ESP32-S3](https://www.digikey.com/en/pr
 
 Part of the way that Z Speed achieves such exceptional accuracy and precision is a low-drift TCXO, the [SIT1566](https://www.digikey.com/en/products/detail/sitime/SIT1566AC-JV-XXE-32-768D/12440209). This is hooked up to the 32K RTC pins of the ESP32 (IO15 and IO16). The clocks of all receiver modules are also synchronized as often as possible by the RF system. The RF system has a baud rate of 4600 and due to the packet construction there is a ~35ms propagation delay (see references for details). The data pins and the VT pin will be held high for 130ms after there is no more valid data being received. Despite the propagation delay, this system makes for excellent synchronization -- the encoders/decoders are entirely hardware based, so there will be very little discrepancy between modules (<100us).
 
-The ESP32 connects with a w.FL/MHF3/IPEX3 Connector, and the 433MHZ RF module uses a standard 50 ohm SMA connection.
+The ESP32 antenna connects with a w.FL/MHF3/IPEX3 Connector, and the 433MHZ RF module uses a standard 50 ohm SMA connection.
 
 When looking at the "front" of the board (into the USB-C connector) the BOOT button is on the right, and the RESET button is on the left.
 
