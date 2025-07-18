@@ -1,0 +1,3 @@
+Server software for MZST is written in Java on top of the TCP/IP stack, and deployed as an Android application. 
+
+More coming soon...
