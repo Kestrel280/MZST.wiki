@@ -1,0 +1,3 @@
+Firmware for both the Network Modules and Transmitter Modules is written in the [ESP-IDF development framework](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html). Firmware for all modules is written in a single ESP-IDF Project, with an [ESP-IDF config setting](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/kconfig.html) which selects which specific module to build for (Network vs. Transmitter).
+
+More coming soon...
