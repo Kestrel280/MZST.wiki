@@ -2,7 +2,7 @@ Firmware for both the Network Modules and Transmitter Modules is written in the 
 
 The project is structured as a collection of [ESP-IDF Components](https://docs.espressif.com/projects/idf-component-manager/en/latest/guides/packaging_components.html#creating-a-simple-component) invoked via a basic driver program which starts [FreeRTOS tasks](https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/00-Tasks-and-co-routines) to communicate with the server and manage the feedback submodule(s). For an overview of the firmware, it is sufficient to review the `Driver Code` section.
 
-## Driver Code
+# Driver Code
 [main.c](https://github.com/Kestrel280/MZST/blob/master/Firmware/Module/main/main.c) contains `app_main()`, the application entry point for programs compiled with ESP-IDF. This function:
 1. invokes the `NVSUtil` ("Non-Volatile Storage Utility") component to retrieve data stored on the ESP's NVS. Currently, the NVS stores the network SSID, network password, server IP, server port, and module ID number.
 2. invokes the `MZSTModuleImpl` component via `initMzstModule()`, which does any hardware setup specific to the module type being targeted (pin setup, interrupt setup, etc.)
