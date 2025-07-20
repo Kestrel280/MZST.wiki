@@ -35,7 +35,12 @@ The NVSUtil component is effectively a light wrapper around the built-in ESP-IDF
 
 ## Server Component
 
-...
+The Server component contains all functionality and protocols required for communicating with the Server. It defines the following functions used by the driver code:
+* `serverConnect(char* ip, uint16_t port, uint16_t id)`, establishes a socket connection to the server, sets up internal buffers and semaphores used for queuing outbound messages, and sets a `connected` flag to true, allowing access to the `serverSend()` function.
+* `serverMessageLoop(void (*processCommandFunction)(char* cmd))`, a loop function which runs in its own task and 1. pulls messages from the outbound-message-queue and delivers them, and 2. checks the socket for any incoming data (commands) and adds it to an internal buffer, dispatching the data to `processCommandFunction` once a newline is encountered.
+* `serverSend(uint16_t mtype, uint16_t id, uint32_t data)`, which posts a message to the outbound-message-queue (thread-safe, using a semaphor/mutex-controlled ring buffer), where it will eventually be delivered by the `serverMessageLoop()` task.
+
+Internally, the Server component also defines a `__serverReconnect()` function. If the `serverMessageLoop()` task detects a lost connection, `__serverReconnect()` cleans up the internal buffers, semaphors, and outbound-message-queue, then attempts to reconnect to the server.
 
 # Building & Deploying
 
