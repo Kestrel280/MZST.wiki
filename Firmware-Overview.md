@@ -15,15 +15,15 @@ The components are designed to operate independently: any cross-component commun
 
 ## AdminListener Component
 
-The `AdminListener` component defines an `adminListenerLoop(*fn(char*))` function intended to operate in its own FreeRTOS task. This function installs a listener socket which accepts incoming connections on port ADMIN_LISTEN_PORT (7777), receives a single batch of up to ADMIN_RECEIVE_BUF_SIZE (1024) bytes, and processes the command using the passed `fn(char*)` function (nominally `processCommandCommon`).
+The [`AdminListener`](https://github.com/Kestrel280/MZST/blob/master/Firmware/Module/components/AdminListener/include/AdminListener.h) component defines an `adminListenerLoop(*fn(char*))` function intended to operate in its own FreeRTOS task. This function installs a listener socket which accepts incoming connections on port ADMIN_LISTEN_PORT (7777), receives a single batch of up to ADMIN_RECEIVE_BUF_SIZE (1024) bytes, and processes the command using the passed `fn(char*)` function (nominally `processCommandCommon`).
 
 ## MZSTModuleImpl Component
 
-...
+The [`MZSTModuleImpl`](https://github.com/Kestrel280/MZST/blob/master/Firmware/Module/components/MZSTModuleImpl/include/MZSTModuleImpl.h) component...
 
 ## NVSUtil Component
 
-The NVSUtil component is effectively a light wrapper around the built-in ESP-IDF `nvs_flash` component. It defines the following functions used by the driver code:
+The [`NVSUtil`](https://github.com/Kestrel280/MZST/blob/master/Firmware/Module/components/NVSUtil/include/NVSUtil.h) component is effectively a light wrapper around the built-in ESP-IDF `nvs_flash` component. It defines the following functions used by the driver code:
 * `nvsInit()`, must be called before any other NVSUtil functions.
 * `nvsGetInt(char* key, uint32_t& out`, retrieve a uint32_t at *key* and store it in *out*.
 * `nvsGetStr(char* key, char&& out)`, retrieve a string at *key*, allocate space for it in *out*, and store it in *out*. Appropriate call looks like `char* s; nvsGetStr("example_key", &s)`. This function allocates space, so if the result must be discarded, it should be freed.
@@ -35,7 +35,7 @@ The NVSUtil component is effectively a light wrapper around the built-in ESP-IDF
 
 ## Server Component
 
-The Server component contains all functionality and protocols required for communicating with the Server. It defines the following functions used by the driver code:
+The [`Server`](https://github.com/Kestrel280/MZST/blob/master/Firmware/Module/components/Server/include/Server.h) component contains all functionality and protocols required for communicating with the Server. It defines the following functions used by the driver code:
 * `serverConnect(char* ip, uint16_t port, uint16_t id)`, establishes a socket connection to the server, sets up internal buffers and semaphores used for queuing outbound messages, and sets a `connected` flag to true, allowing access to the `serverSend()` function.
 * `serverMessageLoop(void (*processCommandFunction)(char* cmd))`, a loop function which runs in its own task and 1. pulls messages from the outbound-message-queue and delivers them, and 2. checks the socket for any incoming data (commands) and adds it to an internal buffer, dispatching the data to `processCommandFunction` once a newline is encountered.
 * `serverSend(uint16_t mtype, uint16_t id, uint32_t data)`, which posts a message to the outbound-message-queue (thread-safe, using a semaphor/mutex-controlled ring buffer), where it will eventually be delivered by the `serverMessageLoop()` task.
