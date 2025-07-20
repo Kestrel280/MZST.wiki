@@ -23,7 +23,15 @@ The `AdminListener` component defines an `adminListenerLoop(*fn(char*))` functio
 
 ## NVSUtil Component
 
-...
+The NVSUtil component is effectively a light wrapper around the built-in ESP-IDF `nvs_flash` component. It defines the following functions used by the driver code:
+* `nvsInit()`, must be called before any other NVSUtil functions.
+* `nvsGetInt(char* key, uint32_t& out`, retrieve a uint32_t at *key* and store it in *out*.
+* `nvsGetStr(char* key, char&& out)`, retrieve a string at *key*, allocate space for it in *out*, and store it in *out*. Appropriate call looks like `char* s; nvsGetStr("example_key", &s)`. This function allocates space, so if the result must be discarded, it should be freed.
+* `nvsSetInt(char* key, uint32_t val)`, store a uint32_t at *key*. Must be followed (eventually) by a call to `nvsCommit()`.
+* `nvsSetSet(char* key, char* val)`, store a (null-terminated) string at *key*. Must be followed (eventually) by a call to `nvsCommit()`.
+* `nvsCommit()`, commits any pending `nvsSet...()` calls to NVS.
+* `dumpNVS()`, prints a debug-friendly output of all keys currently stored on NVS. *Not implemented yet*
+* `nvsWipe()`, wipes all data from NVS. *Not implemented yet*
 
 ## Server Component
 
