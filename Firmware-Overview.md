@@ -15,7 +15,7 @@ The components are designed to operate independently: any cross-component commun
 
 ## AdminListener Component
 
-...
+The `AdminListener` component defines an `adminListenerLoop(*fn(char*))` function intended to operate in its own FreeRTOS task. This function installs a listener socket which accepts incoming connections on port ADMIN_LISTEN_PORT (7777), receives a single batch of up to ADMIN_RECEIVE_BUF_SIZE (1024) bytes, and processes the command using the passed `fn(char*)` function (nominally `processCommandCommon`).
 
 ## MZSTModuleImpl Component
 
