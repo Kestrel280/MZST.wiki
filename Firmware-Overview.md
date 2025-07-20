@@ -1,3 +1,34 @@
 Firmware for both the Network Modules and Transmitter Modules is written in the [ESP-IDF development framework](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html). Firmware for all modules is written in a single ESP-IDF Project, with an [ESP-IDF config setting](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/kconfig.html) which selects which specific module to build for (Network vs. Transmitter).
 
-More coming soon...
+The project is structured as a collection of [ESP-IDF Components](https://docs.espressif.com/projects/idf-component-manager/en/latest/guides/packaging_components.html#creating-a-simple-component) invoked via a basic driver program which starts [FreeRTOS tasks](https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/00-Tasks-and-co-routines) to communicate with the server and manage the feedback submodule(s).
+
+## Driver Code
+[main.c](https://github.com/Kestrel280/MZST/blob/master/Firmware/Module/main/main.c) contains `app_main()`, the application entry point for programs compiled with ESP-IDF. This function:
+1. invokes the `NVSUtil` ("Non-Volatile Storage Utility") component to retrieve data stored on the ESP's NVS. Currently, the NVS stores the network SSID, network password, server IP, server port, and module ID number.
+2. invokes the `MZSTModuleImpl` component via `initMzstModule()`, which does any hardware setup specific to the module type being targeted (pin setup, interrupt setup, etc.)
+3. connects to the WiFi network via `startWifi()`, defined in `WiFi.c` (not currently its own component).
+4. starts a Task invoking the `AdminListener` component, which listens for and processes messages from an admin connector (`adminListenerLoop()`).
+5. connects to the MZST server by invoking the `Server` component via `serverConnect()`, then starts a task running `serverMessageLoop` to handle all further server communications.
+6. once more invokes the `MZSTModuleImpl` component to run a `feedbackLoop` task, which manages the feedback submodule(s).
+
+The components are designed to operate independently: any cross-component communication is handled using either dependency injection, or global variables defined at the program's top level. For example, the `MZSTModuleImpl` component defines a `processCommandCommon(char*)` function, which takes a command and does some module-specific action. The `Server` component runs `serverMessageLoop(*fn(char*))` in a task, which must listen to and handle messages from the server. So, `serverMessageLoop(*fn(char*))` takes a function pointer as an argument, designating what function should be used to actually process the messages. The driver program invokes `serverMessageLoop(processCommandCommon)`, which keeps the two components decoupled while still allowing them to invoke each other.
+
+## AdminListener Component
+
+...
+
+## MZSTModuleImpl Component
+
+...
+
+## NVSUtil Component
+
+...
+
+## Server Component
+
+...
+
+### Building & Deploying
+
+...
