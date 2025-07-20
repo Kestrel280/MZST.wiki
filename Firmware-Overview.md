@@ -19,7 +19,29 @@ The [`AdminListener`](https://github.com/Kestrel280/MZST/blob/master/Firmware/Mo
 
 ## MZSTModuleImpl Component
 
-The [`MZSTModuleImpl`](https://github.com/Kestrel280/MZST/blob/master/Firmware/Module/components/MZSTModuleImpl/include/MZSTModuleImpl.h) component...
+The [`MZSTModuleImpl`](https://github.com/Kestrel280/MZST/blob/master/Firmware/Module/components/MZSTModuleImpl/include/MZSTModuleImpl.h) component contains code to control the hardware itself. A `CommonModule.c` file contains functionality that is common to all module types (NetworkModule and TransmitterModule); separate `NetworkModule.c` and `TransmitterModule.c` define module-type-specific functionality.
+
+The common code defines the following functions:
+* `int64_t getCurrentTimeAbsUs()`, returns the current timestamp in microseconds.
+* `void processCommandCommon(char* cmd)`, API for other parts of the project to interact with the hardware. Typically, the server will send a command, which is received by the `Server` component; the command is then passed to this function. The function contains handlers for different commands. If no match is found for a given command, the command will be passed down to the module-specific `processCommandSpecific(char*)` function.
+
+Implementation files must define the following functions (stubs are acceptable):
+* `void initMzstModule()`, performs any hardware-specific setup such as pin setup, interrupt setup, LED setup, etc.
+* `void processCommandSpecific(char* cmd)`, fallthrough for commands which could not be handled by `processCommandCommon()`.
+* `void setColor(int r, int g, int b)`, sets the LEDs of the module.
+* `void feedbackLoop()`, a loop function which runs in its own task and handles any logic required by feedback submodules (such as unsetting LEDs after a certain amount of time).
+
+### Selecting Specific Implementation Files
+
+The component's [`CMakeLists`](https://github.com/Kestrel280/MZST/blob/master/Firmware/Module/components/MZSTModuleImpl/CMakeLists.txt) shows that the specific implementation file to be built is specified by a custom ESP-IDF config setting defined in the component's [KConfig file](https://github.com/Kestrel280/MZST/blob/master/Firmware/Module/components/MZSTModuleImpl/Kconfig). Running `idf.py menuconfig` allows you to specify which module type to build the project for, under "MZST Module Type".
+
+### NetworkModule
+
+Also defines a `void rfTransmissionReceived(void* args)` callback function, which may be invoked through `processCommandSpecific()`. ... also `touchpadIsr()`, `setState()`...
+
+### TransmitterModule
+
+Also defines a `void transmit()` callback function, which may be invoked through a physical debug button or via `processCommandSpecific()`. ...
 
 ## NVSUtil Component
 
