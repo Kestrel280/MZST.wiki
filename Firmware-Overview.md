@@ -29,6 +29,6 @@ The components are designed to operate independently: any cross-component commun
 
 ...
 
-### Building & Deploying
+# Building & Deploying
 
 ...
